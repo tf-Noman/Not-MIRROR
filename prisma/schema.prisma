@@ -1,0 +1,98 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum MediaType {
+  MOVIE
+  TV
+  ANIME
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  avatar        String?
+  watchlist     WatchlistItem[]
+  watchHistory  WatchHistory[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model MediaItem {
+  id             String         @id @default(cuid())
+  tmdbId         Int?
+  anilistId      Int?
+  title          String
+  overview       String
+  type           MediaType
+  posterPath     String
+  backdropPath   String
+  logoPath       String?
+  rating         Float          @default(0.0)
+  matchPercent   Int            @default(90)
+  ageRating      String         @default("TV-MA")
+  releaseYear    Int
+  duration       String?
+  seasonsCount   Int?           @default(1)
+  genres         String[]
+  trailerUrl     String?
+  featured       Boolean        @default(false)
+  trending       Boolean        @default(false)
+  top10Position  Int?
+  seasons        Season[]
+  watchlistItems WatchlistItem[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model Season {
+  id            String    @id @default(cuid())
+  mediaId       String
+  media         MediaItem @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  seasonNumber  Int
+  title         String
+  overview      String?
+  episodes      Episode[]
+}
+
+model Episode {
+  id            String   @id @default(cuid())
+  seasonId      String
+  season        Season   @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  episodeNumber Int
+  title         String
+  overview      String?
+  duration      String?
+  thumbnail     String?
+  videoUrl      String?
+}
+
+model WatchlistItem {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     MediaItem @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, mediaId])
+}
+
+model WatchHistory {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mediaId       String
+  season        Int      @default(1)
+  episode       Int      @default(1)
+  progress      Int      @default(0) // 0 - 100 percentage
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, mediaId])
+}

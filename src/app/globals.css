@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --background: #141414;
+  --foreground: #ffffff;
+  --net-red: #E50914;
+  --net-red-hover: #b80710;
+  --net-dark: #0f0f0f;
+  --net-card: #181818;
+  --net-card-hover: #262626;
+  --net-gray: #808080;
+}
+
+@theme {
+  --color-net-red: #E50914;
+  --color-net-red-hover: #b80710;
+  --color-net-dark: #0f0f0f;
+  --color-net-bg: #141414;
+  --color-net-card: #181818;
+  --color-net-card-hover: #262626;
+  --color-net-gray: #808080;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E50914;
+}
+
+/* Hide scrollbar utility for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism background blur */
+.glass-header {
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-modal {
+  background: rgba(20, 20, 20, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card {
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Net27 Glowing Shadow Effects */
+.glow-red {
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.45);
+}
+
+.glow-red-lg {
+  box-shadow: 0 0 35px rgba(229, 9, 20, 0.6);
+}
+
+/* Text stroke for Top 10 badges */
+.text-stroke-number {
+  -webkit-text-stroke: 4px #444;
+  color: #0f0f0f;
+  font-weight: 900;
+}
+
+.text-stroke-number-active {
+  -webkit-text-stroke: 4px #E50914;
+  color: #0f0f0f;
+  font-weight: 900;
+}
+
+/* Smooth Hero vignette mask */
+.hero-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 15, 0.4) 0%,
+    rgba(15, 15, 15, 0) 30%,
+    rgba(15, 15, 15, 0.8) 85%,
+    #141414 100%
+  );
+}
+
+.hero-vignette-side {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 15, 15, 0.9) 0%,
+    rgba(15, 15, 15, 0.5) 40%,
+    rgba(15, 15, 15, 0) 100%
+  );
+}
+
+/* Animation utilities */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
