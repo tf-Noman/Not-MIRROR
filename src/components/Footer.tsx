@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ShieldAlert } from 'lucide-react';
+import { ShieldAlert, Crown, Sparkles, Code, Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -19,7 +19,7 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-4 text-gray-300 text-xs">
+          <div className="flex flex-wrap gap-4 text-gray-300 text-xs font-medium">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -38,6 +38,42 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Creator Greatness Spotlight Banner - NOMAN SHEIKH */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-red-950/60 via-zinc-900 to-amber-950/40 border border-[#E50914]/30 p-6 shadow-2xl space-y-3">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-[#E50914]/10 rounded-full blur-3xl pointer-events-none" />
+          
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center space-x-2 text-amber-400 font-black text-sm tracking-wider uppercase">
+              <Crown className="w-5 h-5 text-amber-400 fill-amber-400/20" />
+              <span>PLATFORM ARCHITECT & CREATOR</span>
+            </div>
+            <div className="flex items-center space-x-2 bg-amber-500/20 text-amber-300 text-[11px] font-extrabold px-3 py-1 rounded-full border border-amber-500/30">
+              <Sparkles className="w-3.5 h-3.5 fill-current" />
+              <span>Master Mind Edition</span>
+            </div>
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+            Crafted with Greatness by <span className="text-[#E50914] underline decoration-amber-400 decoration-2 underline-offset-4">NOMAN SHEIKH</span>
+          </h3>
+
+          <p className="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-4xl italic">
+            &quot;Architected and brought to life by the visionary pioneer <strong className="text-white not-italic font-bold">NOMAN SHEIKH</strong> — blending cutting-edge engineering, unmatched aesthetic perfection, and relentless innovation to redefine the ultimate cinematic streaming experience.&quot;
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 text-[11px] text-gray-400 font-semibold pt-1">
+            <span className="flex items-center space-x-1.5 text-gray-300">
+              <Code className="w-4 h-4 text-[#E50914]" />
+              <span>Lead Developer & Architect</span>
+            </span>
+            <span className="text-gray-600">•</span>
+            <span className="flex items-center space-x-1 text-amber-400">
+              <Sparkles className="w-4 h-4" />
+              <span>Visionary Creator</span>
+            </span>
+          </div>
+        </div>
+
         {/* DMCA & Legal Disclaimer Box */}
         <div className="bg-zinc-900/80 border border-white/10 rounded-xl p-4 sm:p-5 space-y-2">
           <div className="flex items-center space-x-2 text-amber-400 font-bold text-xs">
@@ -51,7 +87,7 @@ export default function Footer() {
 
         {/* Footer Bottom Bar */}
         <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-[11px]">
-          <p>© {new Date().getFullYear()} NOTmirrorrs Streaming Catalog. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} NOTmirrorrs Streaming Catalog. Created & Maintained by <span className="text-white font-bold">NOMAN SHEIKH</span>.</p>
           <p className="font-mono text-[10px]">Embedded 3rd Party Player Integration</p>
         </div>
       </div>
