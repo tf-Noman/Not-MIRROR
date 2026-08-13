@@ -3,6 +3,7 @@ import './globals.css';
 import { WatchlistProvider } from '@/context/WatchlistContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'NOTmirrorrs - Watch Movies, Web Series & Anime Online',
@@ -28,6 +29,7 @@ export default function RootLayout({
           <main className="flex-1 w-full">{children}</main>
           <Footer />
         </WatchlistProvider>
+        <Analytics />
       </body>
     </html>
   );
